@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Panel de Haters Coffee</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <i class="marca" role="img" aria-label="Haters Coffee"></i>
+  <nav aria-label="Secciones">
+    <a href="#pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9.500 8h5M9.500 12h5"/></svg><span>Pedidos</span><b data-n="pedidos"></b></a>
+    <a href="#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8ZM4 8l8 4 8-4M12 12v8"/></svg><span>Stock</span><b data-n="stock"></b></a>
+    <a href="#productos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM16 10.500h2a2.700 2.700 0 0 1 0 5.500h-2.200M8 2.500v3M12 2.500v3"/></svg><span>Productos</span></a>
+    <a href="#ventas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>Estadísticas</span></a>
+    <a href="#clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.500 20.500c.6-3.700 3.500-5.800 7.500-5.800s6.900 2.100 7.500 5.800"/></svg><span>Clientes</span></a>
+    <a href="#costos" data-largo="Costos y margen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.500 7.500C16 6 14.300 5.200 12 5.200c-2.600 0-4.500 1.200-4.500 3.300 0 4.600 9.500 2.200 9.500 7 0 2.100-2.100 3.400-5 3.400-2.600 0-4.600-1-5-2.900"/></svg><span>Costos</span></a>
+    <a href="#equilibrio" data-largo="Punto de equilibrio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7h6L5 7ZM19 7l-3 7h6l-3-7Z"/></svg><span>Equilibrio</span></a>
+    <a href="#proyeccion" data-largo="Proyección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg><span>Proyección</span></a>
+    <a href="#resultado" data-largo="Cómo me fue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5V3ZM9 8h6M9 12h6M9 16h3"/></svg><span>Resultado</span></a>
+    <a href="#pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v14h-17V5ZM3.500 9.500h17"/></svg><span>Página</span></a>
+    <button type="button" class="abremas" data-a="abrirmenu" aria-controls="cajon" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button>
+  </nav>
+  <div class="quien"><label for="quien">Quién usa el panel</label><select id="quien"><option>Manu</option><option>Empleada</option></select></div>
+</aside>
+<section id="cajon" aria-label="Menú del panel" inert>
+  <header><i class="logo" aria-hidden="true"></i><p><strong>Haters Coffee</strong><span>Panel de administración</span></p><button type="button" class="x" data-a="cerrarmenu" aria-label="Cerrar el menú">✕</button></header>
+  <div class="grupos"></div>
+  <div class="cuenta-caja"><div id="opcuenta" hidden></div><button type="button" class="cuenta-btn" data-a="cuenta" aria-controls="opcuenta" aria-expanded="false"><i></i><span><strong></strong><small></small></span></button></div>
+</section>
+<div class="todo-junto">
+  <main id="vista" tabindex="-1"></main>
+  <div class="demo"></div>
+</div>
+<section id="tel" aria-label="La página, como la ve un cliente" inert><header><h2>La página</h2><button type="button" class="x" data-a="cliente" aria-label="Cerrar la página">✕</button></header><div id="cel"><p><a href="../" target="_blank" rel="noopener">Abrir la página aparte</a></p></div></section>
+<div id="aviso" role="status" hidden><span></span><button type="button" data-a="deshacer">Deshacer</button></div>
+<dialog id="ventana"></dialog>
+<script src="dibujos.js"></script><script src="carta.js"></script><script src="insumos.js"></script><script src="fotos.js"></script><script src="app.js"></script>
+</body>
+</html>

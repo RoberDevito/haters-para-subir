@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Haters Coffee</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Café en Felipe Vallese 3106, Flores. Pedí para retirar o para comer en el local.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<link rel="modulepreload" fetchpriority="low" href="vaso.js"><link rel="modulepreload" fetchpriority="low" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"><link rel="modulepreload" fetchpriority="low" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js"><link rel="modulepreload" fetchpriority="low" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/environments/RoomEnvironment.js"><link rel="modulepreload" fetchpriority="low" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/geometries/RoundedBoxGeometry.js">
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio" aria-label="Haters Coffee, inicio"><i data-dib="marca"></i></a>
+  <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#tienda">Tienda</a><a href="#adentro">El local</a><a href="#local">Dónde</a></nav>
+  <button class="mio" type="button" data-abrir><span data-pedir>Armar pedido</span><b data-cuenta>0</b></button>
+  <button class="abremenu" type="button" aria-haspopup="dialog" aria-label="Abrir el menú"><i></i><i></i></button>
+</header>
+<main>
+<div id="mundo">
+  <canvas id="vaso3d" aria-hidden="true"></canvas>
+  <section id="inicio">
+    <h1><span class="sr">Haters Coffee</span></h1>
+    <i class="put" data-dib="put" data-sil="putS"></i>
+    <div id="agarre" aria-hidden="true"></div>
+    <button class="cae c1" type="button" data-suma="Croissant Relleno"><img src="img/r-croissant.webp" width="906" height="587" alt=""><span>+ Croissant $8.500</span></button>
+    <button class="cae c2" type="button" data-suma="Avocado Americano"><img src="img/r-avocado.webp" width="935" height="671" alt=""><span>+ Avocado $16.000</span></button>
+    <button class="cae c3" type="button" data-suma="Matcha"><img src="img/r-matcha.webp" width="745" height="1171" alt=""><span>+ Matcha $7.500</span></button>
+    <div class="manu"><i data-dib="manu" data-sil="manuS"></i><b id="subtitulo" aria-hidden="true"></b></div>
+    <div class="entrada"><a class="boton" href="#carta">Pedí antes de llegar</a><p data-estado></p></div>
+  </section>
+  <section id="cafe" aria-label="No me hables hasta que no me termine el café"><div class="fijo">
+    <div class="capa abajo"><p class="frase">No me hables hasta que no me termine el café</p><i class="gato" data-dib="gato"></i></div>
+    <div class="capa arriba" aria-hidden="true"><p class="frase">No me hables hasta que no me termine el café</p><i class="gato" data-dib="gato"></i></div>
+    <div class="ahora"><p class="frase">Listo.<br>¿Qué querés?</p><a class="boton" href="#carta">Ver la carta</a></div>
+  </div></section>
+  <section id="humor">
+    <h2>¿Qué tan hater estás hoy?</h2>
+    <div class="cara"><i id="gatito"></i><i class="put" data-dib="put" data-sil="putS"></i></div>
+    <div id="ranura" aria-hidden="true"></div>
+    <div class="medidor"><input id="odio" type="range" min="0" max="4" step="0.05" value="3" aria-label="Nivel de mal humor"><p><span>Amo a la gente</span><span>Odio a todos</span></p></div>
+    <div class="receta"><div aria-live="polite"><p id="grado"></p><p id="toca"></p></div><button class="boton" id="recetar" type="button"></button></div>
+  </section>
+</div>
+
+<section id="carta">
+  <h2 class="palabra" data-palabra="CARTA"><span class="sr">Carta</span></h2>
+  <i class="adorno a1" data-dib="media"></i><i class="adorno a2" data-dib="rollo"></i>
+  <div id="siempre" hidden><div><h3>Lo de siempre</h3><p></p></div><b></b><button class="boton" type="button">Repetir</button></div>
+  <div class="rubros" role="tablist" aria-label="Categorías"></div>
+  <div class="mostrador"><div id="panel" role="tabpanel"></div>
+    <aside id="pedido" aria-label="Tu pedido">
+      <div class="cabeza"><h3>Tu pedido</h3><button type="button" class="cerrar" aria-label="Cerrar el pedido">✕</button></div>
+      <div class="vacio"><i data-dib="gato"></i><p>Todavía nada.<br>Te estoy mirando.</p></div>
+      <div id="enviado" role="status" tabindex="-1" hidden><i data-dib="vaso"></i><h4></h4><p></p></div>
+      <ul id="lista"></ul>
+      <div id="acompana" hidden></div>
+      <div id="modo" role="radiogroup" aria-label="¿Lo retirás o comés acá?">
+        <label><input type="radio" name="modo" value="retira" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8ZM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>Lo retiro</span></label>
+        <label><input type="radio" name="modo" value="aca"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM16 10.500h2a2.700 2.700 0 0 1 0 5.500h-2.200M8 2.500v3M12 2.500v3"/></svg>Como acá</span></label>
+      </div>
+      <form id="datos">
+        <label><span id="t-cuando">¿Cuándo pasás?</span><select id="cuando"></select></label>
+        <label>¿A nombre de quién?<input id="nombre" type="text" autocomplete="given-name" maxlength="40" placeholder="Manu"></label>
+        <label>Tu teléfono<input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="11 5555-5555"></label>
+        <label>¿Algo que aclarar?<textarea id="nota" rows="3" maxlength="240" placeholder="Sin rúcula, gracias"></textarea></label>
+        <small class="porsello">Con tu número sumás un sello por compra. Con diez, el café va gratis.</small>
+        <small id="como" role="status">Se abre WhatsApp con el pedido escrito. El café te confirma por ahí.</small>
+      </form>
+      <div class="cierre"><p class="total"><span>Total</span><b id="total"></b></p><a class="boton" id="mandar" target="_blank" rel="noopener" href="https://wa.me/5491164696946">Mandar por WhatsApp</a></div>
+    </aside>
+  </div>
+</section>
+
+<section id="tarjeta">
+  <div class="dicho"><h2>Diez sellos y el café va gratis</h2>
+    <p class="d">Un sello por cada compra. Con tu teléfono alcanza, no hay que bajar nada.</p>
+    <form id="sacar"><label>Tu nombre<input id="t-nombre" type="text" autocomplete="given-name" maxlength="20" required></label><label>Tu teléfono<input id="t-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label><p class="error" role="alert"></p><button class="boton">Sacar mi tarjeta</button></form>
+    <div id="tengo" hidden><p class="van" aria-live="polite"></p><div class="acciones"><button class="boton" type="button" id="sellar">Sumar un sello</button><button class="suelto" type="button" id="soltar">Borrar la tarjeta</button></div><p class="muestra">El botón es solo para probar la demo: el sello lo pone el café cuando comprás.</p></div>
+  </div>
+  <div class="carton"><header><i data-dib="marca"></i><b id="t-de"></b></header><ol id="sellos"></ol></div>
+</section>
+
+<section id="tienda">
+  <h2>Llevate Haters a tu casa</h2>
+  <div class="estante"></div>
+  <p class="muestra">Productos y precios de ejemplo.</p>
+</section>
+
+<section id="adentro">
+  <svg class="franja" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  <h2 class="sr">El local</h2>
+  <div class="retrato"><div class="foto">
+      <img src="img/local-barra.webp" width="853" height="640" loading="lazy" alt="La barra vista desde arriba: baristas de remera roja, la vitrina de cosas dulces y gente pidiendo">
+    </div>
+    <i class="figura elmanu" data-dib="manu" data-sil="manuS"></i><p class="globo g1">Pasá, hoy estoy de buen humor.</p>
+    <i class="figura elgato" data-dib="gato" aria-hidden="true"></i><p class="globo g2">Mentira.</p>
+  </div>
+  <div class="vereda">
+    <div class="retrato foto-cola"><div class="foto"><img src="img/local-fila.webp" width="690" height="920" loading="lazy" alt="Gente haciendo fila en la puerta de Haters Coffee"></div><i class="figura elvaso" data-dib="vaso" data-sil="vasoS"></i></div>
+    <div class="dichos"><div class="dice d1"><h3>Afuera</h3><p>Mesitas en la vereda, abajo del toldo a rayas.</p></div><div class="dice d2"><h3>Adentro</h3><p>Wifi y una vitrina llena de cosas dulces.</p></div></div>
+  </div>
+  <div class="pared"><div class="quienes"><p id="bio"></p><a class="boton amarillo" href="https://www.instagram.com/haters.coffee/" target="_blank" rel="noopener">Seguinos en Instagram</a></div>
+    <ul class="afiches" aria-label="Fotos de Instagram"></ul></div>
+</section>
+
+<section id="local">
+  <figure><img src="img/fachada.webp" width="690" height="920" loading="lazy" alt="La esquina de Haters Coffee, con toldo a rayas y puertas bordó"><i class="manu2" data-dib="manu" data-sil="manuS"></i></figure>
+  <div class="info"><h2 class="palabra" data-palabra="ACÁ"><span class="sr">Acá</span></h2>
+    <p class="calle">Felipe Vallese <span class="numero">3106</span> Flores</p>
+    <p data-estado class="estado"></p>
+    <dl><div><dt>Lunes a viernes</dt><dd>7:00 a 16:30</dd></div><div><dt>Sábado</dt><dd>7:00 a 14:30</dd></div><div><dt>Domingo</dt><dd>Cerrado</dd></div></dl>
+    <div class="links"><a class="boton" href="https://www.google.com/maps/search/?api=1&query=Felipe+Vallese+3106,+Flores,+Buenos+Aires" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Cómo llegar</a><a class="boton linea" href="https://www.instagram.com/haters.coffee/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram</a><a class="boton linea" href="https://wa.me/5491164696946" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>WhatsApp</a></div>
+    <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Felipe+Vallese+3106,+Flores,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Mapa: Haters está en Felipe Vallese 3106, esquina Helguera. Abrir en Google Maps"></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="piearriba">
+    <div class="piemarca"><i data-dib="marca" role="img" aria-label="Haters Coffee"></i><p>Cafetería en Flores, Buenos Aires.</p>
+      <a href="https://wa.me/5491164696946"><b>WhatsApp</b> 11 6469-6946</a><a href="https://www.instagram.com/haters.coffee/"><b>Instagram</b> @haters.coffee</a></div>
+    <nav class="piecol" aria-labelledby="pt1"><h3 id="pt1">La página</h3><ul><li><a href="#inicio">Inicio</a></li><li><a href="#humor">¿Qué tan hater?</a></li><li><a href="#tarjeta">Tarjeta de sellos</a></li><li><a href="#tienda">Tienda</a></li><li><a href="#adentro">El local</a></li><li><a href="#local">Dónde</a></li></ul></nav>
+    <nav class="piecol" aria-labelledby="pt2"><h3 id="pt2">La carta</h3><ul id="pierubros"></ul></nav>
+  </div>
+  <p class="pieabajo"><span>© 2026 Haters Coffee</span><a href="#inicio">Volver arriba</a></p>
+  <div class="pienombre"><p class="palabra" data-palabra="HATERS"><span class="sr">Haters</span></p><i class="put" data-dib="put" data-sil="putS"></i></div>
+</footer>
+<button id="barra" type="button" data-abrir><span>Armar pedido</span><b data-cuenta>0</b><span data-total></span></button>
+<div id="velo"></div>
+<dialog id="menu" aria-label="Menú">
+  <button type="button" class="cierramenu" aria-label="Cerrar el menú" autofocus>✕</button>
+  <ul><li><a href="#inicio">Inicio</a></li><li><a href="#humor">¿Qué tan hater?</a></li><li><a href="#carta">Carta</a></li><li><a href="#tarjeta">Sellos</a></li><li><a href="#tienda">Tienda</a></li><li><a href="#adentro">El local</a></li><li><a href="#local">Dónde</a></li></ul>
+  <p data-estado></p>
+</dialog>
+<script src="dibujos.js"></script><script src="datos.js"></script><script src="mapa.js"></script><script src="comida.js"></script><script src="app.js"></script>
+</body>
+</html>
