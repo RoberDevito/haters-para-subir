@@ -56,7 +56,7 @@ const PESOS = { "Latte Regular": 13, "Latte Doble": 12, "Flat White": 9, "Americ
 // lo que cuesta cada uno de los que se compran hechos y no están en el stock
 const COSTOS = { "Scon de Queso": 2400, "Panchito": 1900, "Agua": 900, "Gaseosa": 1100 };
 // gastos fijos del mes y lo que se queda el medio de cobro, en %
-const FIJOS = [["Alquiler", 2600000], ["Sueldos y cargas", 7600000], ["Luz, gas, agua e internet", 850000], ["Impuestos", 1300000], ["Limpieza y arreglos", 450000]];
+const FIJOS = [["Alquiler", 2600000], ["Luz, gas, agua e internet", 850000], ["Impuestos", 1300000], ["Limpieza y arreglos", 450000]];
 const COMISION = 4;
 // cuánto quiere ganar por mes, para la proyección
 const META = 8000000;
