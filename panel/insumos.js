@@ -37,10 +37,10 @@ const RECETAS = [
 // pedidos con los que arranca la demo: hace = minutos desde que entró, en = minutos hasta que pasa a buscarlo
 const PEDIDOS = [
   { nom: "Sofía", modo: "retira", hace: 2, en: 15, estado: "nuevo", l: [["Iced Latte Especial", "Caramel", 1], ["Croissant Relleno", "Avellana", 1]] },
-  { nom: "Tomás", modo: "aca", hace: 4, en: 25, estado: "nuevo", nota: "Sin rúcula, gracias", l: [["Avocado Americano + Latte Doble", "", 2]] },
+  { nom: "Tomás", modo: "aca", mesa: 7, hace: 4, en: 25, estado: "nuevo", nota: "Sin rúcula, gracias", l: [["Avocado Americano + Latte Doble", "", 2]] },
   { nom: "Lucía", modo: "retira", hace: 9, en: 40, estado: "nuevo", l: [["Café tostado 250 g", "En grano", 1], ["Remera Haters", "M", 1]] },
   { nom: "Martín", modo: "aca", hace: 12, en: 5, estado: "haciendo", l: [["Cappuccino", "", 1], ["Medialuna", "", 2]] },
-  { nom: "Camila", modo: "aca", hace: 15, en: 3, estado: "haciendo", nota: "Un solo sobre de azúcar", l: [["Matcha", "Frío", 1], ["Cookie Rellena", "Pistachio", 1]] },
+  { nom: "Camila", modo: "aca", mesa: 4, hace: 15, en: 3, estado: "haciendo", nota: "Un solo sobre de azúcar", l: [["Matcha", "Frío", 1], ["Cookie Rellena", "Pistachio", 1]] },
   { nom: "Julián", modo: "retira", hace: 24, en: -2, estado: "listo", l: [["Croissant JYQ + Latte Regular", "", 1]] }
 ];
 // los que entran con "Simular un pedido"

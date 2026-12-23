@@ -235,3 +235,7 @@ a.txt{text-decoration:none}.caja .medios button{padding-inline:2px;font-size:.95
 .hoyp .txt{grid-column:3;grid-row:1/3;min-height:44px;padding-inline:8px}
 @media(min-width:1001px){.dos .bar.acum{flex:1;min-height:320px}.acum .cs{height:100%}}
 @media(max-width:760px){.hoyp .txt{grid-column:1/-1;grid-row:3;margin-top:6px}}
+/* QR */
+.cuantas{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}.cuantas .cont{display:flex;align-items:center;gap:6px}.cuantas .cont b{min-width:44px;text-align:center;font-size:1.3rem;font-weight:800}.carteles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px;margin-top:20px}.carteles canvas{display:block;width:100%;height:auto;border-radius:18px}.carteles .acc{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:10px}.carteles .btn,.carteles .txt{min-height:44px;padding-inline:8px}.nmesa[hidden]{display:none}
+@media(max-width:760px){.carteles{grid-template-columns:1fr 1fr;gap:18px 12px}.carteles .acc{grid-template-columns:1fr}}
+@media print{@page{margin:10mm}body{background:#fff!important}aside,#cajon,#aviso,#tel,.cab,.exp,.cuantas,.carteles .acc{display:none!important}body,.todo-junto,main{display:block!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important;height:auto!important;overflow:visible!important}.carteles{display:block;margin:0;font-size:0}.carteles li{display:inline-block;width:58mm;margin:0 4mm 6mm 0;break-inside:avoid}.carteles canvas{border-radius:0}}

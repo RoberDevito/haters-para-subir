@@ -217,3 +217,5 @@ header nav a:hover{background:var(--bordo);color:var(--crema)}
 #como.mal{color:#eef23c;font-weight:700;font-size:1rem}
 #datos textarea{display:block;width:100%;min-height:92px;margin-top:4px;border:0;border-radius:13px;padding:12px 14px;background:var(--crema);color:var(--negro);font:inherit;font-weight:600;line-height:1.35;resize:none}
 #datos textarea{field-sizing:content;max-height:200px}
+
+#enmesa{position:relative;z-index:2;width:fit-content;max-width:100%;margin:0 auto 26px;padding:12px 20px 8px;border-radius:16px;background:var(--sub);color:var(--negro);font-weight:800;font-size:1.15rem;line-height:1.2;text-align:center}#enmesa[hidden],#datos label[hidden]{display:none}
