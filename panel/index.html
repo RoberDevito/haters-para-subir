@@ -22,7 +22,27 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="afuera">
+<section id="entrada" aria-labelledby="ent-t">
+  <h1 id="ent-t" class="solo-voz">Entrá al panel</h1>
+  <i class="marca" role="img" aria-label="Haters Coffee"></i>
+  <div class="afiche"><p class="grita" aria-hidden="true"></p>
+  <svg class="gato" viewBox="0 0 750 531" aria-hidden="true">
+        <defs><clipPath id="g-fijo"><path d="M0 0H750V538H688L672 574V600H640V346H0Z"/></clipPath><clipPath id="g-taza"><path d="M120 346H640V538H688L672 574V676H160V540H120Z"/></clipPath><clipPath id="g-mesa"><path d="M0 0H750V531H0Z"/></clipPath></defs>
+        <g class="cuerpo"><path class="relleno" d="M236 58L356 102 515 84 542 86 640 14 656 24 626 146 658 206 658 294 663 330 682 440 682 530 672 562 420 574 180 564 168 442 196 354 194 248 228 138Z"/>
+        <g clip-path="url(#g-fijo)"><path class="tinta marca-gato"/></g></g>
+        <g class="taza"><path class="relleno" d="M176 440H352L348 570 296 642 242 660 196 634 170 544ZM340 500L676 530 666 572 590 602 512 616 400 612Z"/><g clip-path="url(#g-taza)"><path class="tinta marca-gato"/></g></g>
+        <g class="brazos" clip-path="url(#g-mesa)"><path class="linea" d="M192 338c-6 40-20 72-22 112-1 40 0 70 4 112"/>
+          <g class="brazo izq"><path class="patita" d="M232 640c-4-120 2-240 14-330 6-62 34-98 78-96 46 2 70 38 64 92-10 90-22 200-20 334"/><path class="linea" d="M296 232c2 16 2 26 0 42M340 232c2 16 1 28-2 42"/></g>
+          <g class="brazo der"><path class="patita" d="M470 640c0-124-14-240-24-334-6-56 14-94 62-98 46-2 72 32 80 94 12 96 16 216 14 338"/><path class="linea" d="M484 226c4 16 5 28 4 42M530 224c4 16 6 28 5 42"/></g></g>
+      </svg></div>
+  <form novalidate>
+    <div><label for="usuario">Usuario</label><input id="usuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40"></div>
+    <div><label for="clave">Contraseña</label><div class="conojo"><input id="clave" name="password" type="password" autocomplete="current-password" maxlength="60"><button type="button" class="ver" aria-label="Mostrar la contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path class="tacha" d="M4 4l16 16"/></svg></button></div></div>
+    <button class="entra">Entrar</button>
+    <p id="ent-d" role="status"></p>
+  </form>
+</section>
 <aside>
   <i class="marca" role="img" aria-label="Haters Coffee"></i>
   <nav aria-label="Secciones">
@@ -32,6 +52,7 @@
     <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-5.500h-5V20H4v-9Z"/></svg><span>Inicio</span></a>
     <a href="#historial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4h4M12 7.500V12l3 2"/></svg><span>Historial</span></a>
     <a href="#caja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11h17v9h-17v-9ZM6 11l1.500-7h9L18 11M10 15.500h4"/></svg><span>Caja</span></a>
+    <a href="#compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 6h11.500v11H2.500V6ZM14 10h4l3.500 3.500V17H14v-7ZM6.500 19.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17.500 19.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg><span>Compras</span></a>
     <a href="#ventas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>Estadísticas</span></a>
     <a href="#clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.500 20.500c.6-3.700 3.500-5.800 7.500-5.800s6.900 2.100 7.500 5.800"/></svg><span>Clientes</span></a>
     <a href="#personal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM2.500 20c.4-3.500 2.900-5.500 6.500-5.500s6.100 2 6.500 5.500M16 4.300a3.500 3.500 0 0 1 0 6.400M18 14.800c2 .7 3.200 2.500 3.500 5.200"/></svg><span>Personal</span></a>
@@ -48,7 +69,7 @@
   <div class="quien"><label for="quien">Quién usa el panel</label><select id="quien"><option>Manu</option><option>Empleada</option></select></div>
 </aside>
 <section id="cajon" aria-label="Menú del panel" inert>
-  <header><i class="logo" aria-hidden="true"></i><p><strong>Haters Coffee</strong><span>Panel de administración</span></p><button type="button" class="x" data-a="cerrarmenu" aria-label="Cerrar el menú">✕</button></header>
+  <header><i class="logo" aria-hidden="true"></i><p><strong>Haters Coffee</strong><span>Panel de administración</span></p><button type="button" class="x" data-a="cerrarmenu" aria-label="Cerrar el menú">✕</button><button type="button" class="achica" data-a="achicar" aria-controls="cajon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4V5ZM10 5v14"/><path class="fl" d="M17 9.500 14.500 12l2.500 2.500"/></svg></button></header>
   <div class="grupos"></div>
   <div class="cuenta-caja"><div id="opcuenta" hidden></div><button type="button" class="cuenta-btn" data-a="cuenta" aria-controls="opcuenta" aria-expanded="false"><i></i><span><strong></strong><small></small></span></button></div>
 </section>
@@ -56,7 +77,7 @@
   <main id="vista" tabindex="-1"></main>
 </div>
 <section id="tel" aria-label="La página, como la ve un cliente" inert><header><h2>La página</h2><button type="button" class="x" data-a="cliente" aria-label="Cerrar la página">✕</button></header><div id="cel"><p><a href="../" target="_blank" rel="noopener">Abrir la página aparte</a></p></div></section>
-<div id="aviso" role="status" hidden><span></span><button type="button" data-a="deshacer">Deshacer</button></div>
+<div id="aviso" role="status" hidden><span></span><button type="button" data-a="deshacer">Deshacer</button><button type="button" data-a="papel" hidden>Comprobante</button></div>
 <dialog id="ventana"></dialog>
 <script src="dibujos.js"></script><script src="carta.js"></script><script src="insumos.js"></script><script src="fotos.js"></script><script src="app.js"></script>
 </body>

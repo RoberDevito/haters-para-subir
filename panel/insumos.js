@@ -62,3 +62,8 @@ const COMISION = 4;
 const META = 8000000;
 // clientes de ejemplo: [nombre, teléfono, sellos, días desde la última compra, compras, gastado]
 const CLIENTES = [["Sofía", "11 5555-0101", 9, 2, 19, 231400], ["Tomás", "11 5555-0102", 4, 1, 4, 61800], ["Lucía", "11 5555-0103", 7, 5, 7, 88200], ["Martín", "11 5555-0104", 10, 0, 30, 342600], ["Camila", "11 5555-0105", 2, 3, 12, 139900], ["Julián", "11 5555-0106", 6, 1, 6, 79300], ["Valentina", "11 5555-0107", 8, 9, 8, 97500], ["Bruno", "11 5555-0108", 1, 14, 1, 13700]];
+// usuarios de la demo: [nombre, huella de la contraseña, contraseña a mostrar si se equivoca]. No es seguridad de verdad: eso va en el servidor
+const USUARIOS = {
+  manu: ['Manu', '8d826e5e78aa87ec76577bb0eb75d68eb9c22c0b3d2a334a4879fd9d2b14b17c'],
+  empleada: ['Empleada', '4001a494735d032c829707fcd072c52d6416ab19fa361d66c1e6a426e1471088', 'barra2026']
+};
