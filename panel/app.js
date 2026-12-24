@@ -521,10 +521,11 @@ const telefono = () => { const t = $('#tel'); t.inert = !t.inert; document.body.
 
 
 /* ---------- menú del celular ---------- */
-const GRUPOS = [['Operación', ['inicio', 'pedidos', 'historial', 'caja', 'stock', 'ventas', 'clientes', 'personal']], ['Catálogo', ['productos', 'promos']], ['Finanzas', FIN], ['Configuración', ['pagina', 'qr']]];
+const GRUPOS = [['Operación', ['inicio', 'pedidos', 'historial', 'caja', 'stock']], ['Negocio', ['ventas', 'clientes', 'personal']], ['Catálogo', ['productos', 'promos']], ['Finanzas', FIN], ['Configuración', ['pagina', 'qr']]];
 function pintarCajon() {
   const o = E.quien === 'Manu' ? 'Empleada' : 'Manu', b = $('.cuenta-btn');
-  $('#cajon .grupos').innerHTML = GRUPOS.map(([t, l]) => [t, l.map(k => $(`nav [href="#${k}"]`)).filter(a => !a.hidden).map(a => { const c = a.cloneNode(true); if (a.dataset.largo) c.querySelector('span').textContent = a.dataset.largo; c.title = c.querySelector('span').textContent; return c.outerHTML; }).join('')]).filter(([, l]) => l).map(([t, l]) => `<h3>${t}</h3>${l}`).join('');
+  $('#cajon .grupos').innerHTML = GRUPOS.map(([t, l]) => [t, l.map(k => $(`nav [href="#${k}"]`)).filter(a => !a.hidden).map(a => { const c = a.cloneNode(true); if (a.dataset.largo) c.querySelector('span').textContent = a.dataset.largo; c.title = c.querySelector('span').textContent; return c.outerHTML; }).join('')]).filter(([, l]) => l).map(([t, l]) => `<div class="tramo"><h3>${t}</h3>${l}</div>`).join('');
+  const g = $('#cajon .grupos'), va = g.querySelector('[aria-current]'); if (va && ancha.matches) { const r = va.getBoundingClientRect(), c = g.getBoundingClientRect(); if (r.top < c.top) g.scrollTop -= c.top - r.top + 40; else if (r.bottom > c.bottom - 28) g.scrollTop += r.bottom - c.bottom + 28; }
   b.setAttribute('aria-label', `${E.quien}, opciones`); b.querySelector('i').textContent = E.quien[0]; b.querySelector('strong').textContent = E.quien; b.querySelector('small').textContent = E.quien === 'Manu' ? 'Ve todo' : 'Acceso limitado';
   $('#opcuenta').innerHTML = `<button type="button" data-a="usar" data-id="${o}">Cambiar a ${o}</button><button type="button" data-a="vercliente">Ver la página</button>`;
 }
