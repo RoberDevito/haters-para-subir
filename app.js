@@ -76,11 +76,12 @@ const mini = it => {
 function mostrar(id, anima) {
   const c = CARTA.find(x => x.id === id), p = $('#panel'), F = el('div', 'fotos'), L = el('div', 'filas'); p.textContent = '';
   $$('.rubros button').forEach(b => { const s = b.dataset.id === id; b.setAttribute('aria-selected', s); b.tabIndex = s ? 0 : -1; if (s) p.setAttribute('aria-labelledby', b.id); });
-  const sin = c.items.filter(i => i.agotado && !i.p); // agotados sin precio: van juntos en un renglón
-  c.items.filter(i => !sin.includes(i)).sort((a, b) => !!a.agotado - !!b.agotado).forEach(it => {
+  const sin = c.items.filter(i => i.agotado && !i.foto), muchos = sin.length > 3, S = el('div', 'filas'); // agotados: van al final con su foto; si son más de tres, detrás de un botón
+  [...c.items].sort((a, b) => !!a.agotado - !!b.agotado).forEach(it => {
     if (it.foto) { const a = el('article', it.agotado ? 'plato agotado' : 'plato'), im = el('div', 'im'), g = el('img'), pie = el('div', 'pie'); g.src = `img/r-${it.foto}.webp`; g.alt = it.n; esperarFoto(g); im.append(g); a.append(im, el('h3', '', it.n)); if (it.d) a.append(el('p', 'd', it.d)); if (!it.agotado) [it.op, it.op2].forEach(o => o && a.append(opciones(o))); pie.append(el('span', 'precio', plata(it.p)), boton(it, a)); a.append(pie); F.append(a); }
-    else { const a = el('article', it.agotado ? 'fila agotado' : 'fila'); a.append(mini(it), el('h3', '', it.n), el('span', 'precio', plata(it.p)), boton(it, a, 1)); if (it.d) a.append(el('p', 'd', it.d)); if (!it.agotado) [it.op, it.op2].forEach(o => o && a.append(opciones(o))); L.append(a); }
-  }); p.append(F, L); p.classList.toggle('cambio', !!anima); [...F.children, ...L.children].forEach((a, i) => a.style.setProperty('--i', i)); if (sin.length) { const a = el('p', 'faltan'); a.append(el('span', 'no', 'Agotado'), el('span', '', sin.map(i => i.n).join(', '))); p.append(a); }
+    else { const a = el('article', it.agotado ? 'fila agotado' : 'fila'); a.append(mini(it), el('h3', '', it.n)); if (!it.agotado) a.append(el('span', 'precio', plata(it.p))); a.append(boton(it, a, 1)); if (it.d) a.append(el('p', 'd', it.d)); if (!it.agotado) [it.op, it.op2].forEach(o => o && a.append(opciones(o))); (it.agotado && muchos ? S : L).append(a); }
+  }); p.append(F, L); p.classList.toggle('cambio', !!anima); [...F.children, ...L.children].forEach((a, i) => a.style.setProperty('--i', i));
+  if (muchos) { const b = el('button', 'verno'), t = v => { S.hidden = !v; b.setAttribute('aria-expanded', v); b.textContent = v ? 'Ocultar los agotados' : `Ver ${sin.length} agotados`; }; b.type = 'button'; b.onclick = () => t(S.hidden); t(false); p.append(b, S); }
 }
 CARTA.forEach(c => { const b = el('button', '', c.nombre); b.type = 'button'; b.id = 'r-' + c.id; b.dataset.id = c.id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'panel'); b.onclick = e => { mostrar(c.id, e.detail > 0); b.scrollIntoView({ block: 'nearest', inline: 'center' }); const p = $('#panel').getBoundingClientRect().top; if (innerWidth <= 760 && p < 0) scrollBy({ top: p - 84, behavior: 'instant' }); }; $('.rubros').append(b); });
 $('.rubros').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const b = $$('.rubros button'), n = b[(b.indexOf(document.activeElement) + d + b.length) % b.length]; n.focus(); n.click(); });
@@ -91,7 +92,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const l = el('div'), g = el('img'); l.id = 'lupa'; l.setAttribute('aria-hidden', 'true'); g.alt = ''; l.append(g); document.body.append(l); let x = 0, y = 0, X = 0, Y = 0, si = false;
   const sigue = () => { X += (x - X) * (quieto ? 1 : .2); Y += (y - Y) * (quieto ? 1 : .2); l.style.translate = `${X.toFixed(1)}px ${Y.toFixed(1)}px`; if (si) requestAnimationFrame(sigue); };
   document.addEventListener('pointermove', e => {
-    const f = e.pointerType === 'mouse' && !e.target.closest?.('.sumar,.ops') && e.target.closest?.('.fila'), im = f && f.querySelector('.mini.real img'); if (!im) { si = false; l.classList.remove('si'); return; }
+    const f = e.pointerType === 'mouse' && !e.target.closest?.('.sumar,.ops') && e.target.closest?.('.fila:not(.agotado)'), im = f && f.querySelector('.mini.real img'); if (!im) { si = false; l.classList.remove('si'); return; }
     x = Math.min(innerWidth - 262, e.clientX + 26); y = e.clientY + 280 > innerHeight ? e.clientY - 262 : e.clientY + 24; if (g.src !== im.src) g.src = im.src; if (!si) { si = true; X = x; Y = y; l.classList.add('si'); sigue(); }
   }, { passive: true });
   const fuera = () => { si = false; l.classList.remove('si'); }; addEventListener('scroll', fuera, { passive: true }); document.documentElement.addEventListener('pointerleave', fuera);
