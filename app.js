@@ -87,12 +87,15 @@ CARTA.forEach(c => { const b = el('button', '', c.nombre); b.type = 'button'; b.
 $('.rubros').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const b = $$('.rubros button'), n = b[(b.indexOf(document.activeElement) + d + b.length) % b.length]; n.focus(); n.click(); });
 mostrar('combos');
 
+/* al tocar una foto se abre en grande; se cierra tocando en cualquier lado */
+const VF = el('dialog'); VF.id = 'verfoto'; VF.onclick = () => VF.close(); document.body.append(VF);
+$('#panel').addEventListener('click', e => { const f = e.target.closest('.mini.real')?.closest('.fila'); if (!f) return; const g = el('img'), n = f.querySelector('h3').textContent, x = el('button', '', 'Cerrar'); g.src = f.querySelector('.mini img').src; g.alt = n; g.width = g.height = 440; x.type = 'button'; const p = el('div'); p.append(el('h3', '', n), x); VF.setAttribute('aria-label', n); VF.replaceChildren(g, p); $('#lupa')?.classList.remove('si'); VF.showModal(); });
 /* con mouse, la foto grande aparece al lado del cursor sin tocar nada */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const l = el('div'), g = el('img'); l.id = 'lupa'; l.setAttribute('aria-hidden', 'true'); g.alt = ''; l.append(g); document.body.append(l); let x = 0, y = 0, X = 0, Y = 0, si = false;
   const sigue = () => { X += (x - X) * (quieto ? 1 : .2); Y += (y - Y) * (quieto ? 1 : .2); l.style.translate = `${X.toFixed(1)}px ${Y.toFixed(1)}px`; if (si) requestAnimationFrame(sigue); };
   document.addEventListener('pointermove', e => {
-    const f = e.pointerType === 'mouse' && !e.target.closest?.('.sumar,.ops') && e.target.closest?.('.fila:not(.agotado)'), im = f && f.querySelector('.mini.real img'); if (!im) { si = false; l.classList.remove('si'); return; }
+    const f = e.pointerType === 'mouse' && !e.target.closest?.('.sumar,.ops') && e.target.closest?.('.fila'), im = f && f.querySelector('.mini.real img'); if (!im) { si = false; l.classList.remove('si'); return; }
     x = Math.min(innerWidth - 262, e.clientX + 26); y = e.clientY + 280 > innerHeight ? e.clientY - 262 : e.clientY + 24; if (g.src !== im.src) g.src = im.src; if (!si) { si = true; X = x; Y = y; l.classList.add('si'); sigue(); }
   }, { passive: true });
   const fuera = () => { si = false; l.classList.remove('si'); }; addEventListener('scroll', fuera, { passive: true }); document.documentElement.addEventListener('pointerleave', fuera);
